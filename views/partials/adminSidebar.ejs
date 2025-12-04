@@ -1,0 +1,91 @@
+<div class="admin-sidebar">
+
+    <div class="sidebar-header">
+        <h3>Admin Panel</h3>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="/admin/dashboard">
+                📊 Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/inventory">
+                📦 Inventory
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/users">
+                👥 Manage Users
+            </a>
+        </li>
+
+        <li>
+            <a href="/" class="back-btn">
+                ← Back
+            </a>
+        </li>
+
+        <li>
+            <a href="/logout" class="logout">
+                🚪 Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<style>
+    .admin-sidebar {
+        width: 240px;
+        background: #121212;
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        padding-top: 20px;
+        border-right: 1px solid #1f1f1f;
+    }
+
+    .sidebar-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-header h3 {
+        color: #4caf50;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+        padding: 0 15px;
+    }
+
+    .sidebar-menu li {
+        margin: 12px 0;
+    }
+
+    .sidebar-menu a {
+        text-decoration: none;
+        color: #ccc;
+        font-size: 15px;
+        padding: 10px 14px;
+        display: block;
+        border-radius: 8px;
+    }
+
+    .sidebar-menu a:hover {
+        background: #1c1f1c;
+        color: #4caf50;
+    }
+
+    .logout:hover {
+        background: #2c0c0c !important;
+        color: #ff5252 !important;
+    }
+</style>

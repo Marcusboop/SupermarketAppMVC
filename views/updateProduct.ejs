@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <title>Supermarket App</title>
+
+  <style>
+    body {
+      background-color: #121212;
+      color: #f2f2f2;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-dark {
+      background-color: #1a1a1a !important;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #e0e0e0 !important;
+    }
+
+    .nav-link:hover, .navbar-brand:hover {
+      color: #4caf50 !important;
+    }
+
+    h2 {
+      color: #4caf50;
+      font-weight: 600;
+    }
+
+    .update-card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.4);
+      margin-top: 40px;
+    }
+
+    .btn-green {
+      background-color: #4caf50;
+      color: #000;
+      border: none;
+    }
+
+    .btn-green:hover {
+      background-color: #45a049;
+      color: white;
+    }
+
+    .product-preview {
+      width: 150px;
+      object-fit: contain;
+      background-color: #2a2a2a;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-sm navbar-dark">
+    <div class="container-fluid">
+
+      <a class="navbar-brand fw-bold" href="/">🛒 Supermarket App</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="/inventory">Inventory</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/addProduct">Add New Product</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-danger" href="/logout">Logout</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <div class="col-md-6 mx-auto update-card">
+
+      <h2 class="text-center mb-4">Update Product</h2>
+
+      <!-- SUCCESS ALERT -->
+      <% if (success) { %>
+        <div class="alert alert-success text-center">
+          <%= success %>
+        </div>
+      <% } %>
+
+      <% if (product) { %>
+
+        <form action="/admin/edit/<%= product.id %>" 
+              method="POST" 
+              enctype="multipart/form-data">
+
+          <!-- PRODUCT NAME -->
+          <div class="mb-3">
+            <label class="form-label" for="name">Product Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="form-control"
+              value="<%= product.productName %>"
+              required>
+          </div>
+
+          <!-- QUANTITY -->
+          <div class="mb-3">
+            <label class="form-label" for="quantity">Quantity</label>
+            <input 
+              type="number" 
+              id="quantity" 
+              name="quantity" 
+              class="form-control"
+              min="0" step="1"
+              value="<%= product.quantity %>"
+              required>
+          </div>
+
+          <!-- PRICE -->
+          <div class="mb-3">
+            <label class="form-label" for="price">Price ($)</label>
+            <input 
+              type="number" 
+              id="price" 
+              name="price"
+              class="form-control"
+              min="0" 
+              step="0.01"
+              value="<%= product.price %>"
+              required>
+          </div>
+
+          <!-- CURRENT IMAGE -->
+          <div class="mb-3">
+            <label class="form-label">Current Image</label>
+
+            <input 
+              type="text" 
+              class="form-control"
+              name="currentImage"
+              value="<%= product.image %>"
+              readonly>
+
+            <img 
+              src="/images/<%= product.image %>"
+              class="product-preview mt-2"
+              alt="Current Product Image">
+          </div>
+
+          <!-- NEW IMAGE -->
+          <div class="mb-4">
+            <label class="form-label">Upload New Image</label>
+            <input 
+              type="file" 
+              id="image" 
+              name="image"
+              class="form-control"
+              accept="image/*">
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-green">Update Product</button>
+            <a href="/inventory" class="btn btn-secondary">Back to Inventory</a>
+          </div>
+
+        </form>
+
+      <% } else { %>
+
+        <p class="text-center">No product found.</p>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Supermarket App</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #0e0f11;
+      color: #f5f5f5;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: #141518;
+      border-bottom: 1px solid #25262b;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: #ffffff !important;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar-brand span.icon {
+      margin-right: .4rem;
+    }
+
+    .nav-link {
+      color: #d0d0d0 !important;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #57d668 !important;
+    }
+
+    .hero-wrapper {
+      padding: 4rem 1rem 3rem;
+    }
+
+    @media (min-width: 992px) {
+      .hero-wrapper {
+        padding: 5rem 0 4rem;
+      }
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #2f8f4d 0, #141618 45%, #101114 100%);
+      border-radius: 24px;
+      padding: 3rem 3rem 2.5rem;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .25rem .9rem;
+      border-radius: 999px;
+      background: rgba(15, 255, 120, 0.08);
+      color: #8df5a0;
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      border: 1px solid rgba(141, 245, 160, 0.4);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 3vw + 1.2rem, 3rem);
+      font-weight: 800;
+      margin-top: 1.2rem;
+      margin-bottom: .75rem;
+    }
+
+    .hero-highlight {
+      color: #8df5a0;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #d0d0d0;
+      max-width: 430px;
+    }
+
+    .hero-cta .btn {
+      border-radius: 999px;
+      padding-inline: 2rem;
+      padding-block: .7rem;
+      font-weight: 600;
+    }
+
+    .btn-primary-hero {
+      background: #57d668;
+      border: none;
+      color: #05230d;
+    }
+
+    .btn-primary-hero:hover {
+      background: #49bf59;
+      color: #ffffff;
+    }
+
+    .btn-outline-hero {
+      border-color: #3c4146;
+      color: #e0e0e0;
+      background: transparent;
+    }
+
+    .btn-outline-hero:hover {
+      background: #24272c;
+      border-color: #57d668;
+      color: #57d668;
+    }
+
+    .stats-row {
+      margin-top: 2rem;
+      color: #c7c7c7;
+      font-size: .9rem;
+    }
+
+    .stats-row strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+
+    .hero-illustration {
+      background: #17191e;
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem;
+      border: 1px solid #272b33;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .cart-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #57d668, #1b7a38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      background: #111318;
+      border: 1px solid #272b33;
+      font-size: .8rem;
+      margin-right: .35rem;
+      margin-bottom: .4rem;
+    }
+
+    .produce-row {
+      margin-top: 1.1rem;
+    }
+
+    .produce-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .75rem;
+      border-radius: 999px;
+      background: #191c22;
+      border: 1px solid #303743;
+      font-size: .8rem;
+      margin-right: .35rem;
+      margin-bottom: .4rem;
+    }
+
+    .badge-mini {
+      font-size: .7rem;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      background: rgba(87,214,104,0.15);
+      color: #8df5a0;
+      border: 1px solid rgba(87,214,104,0.4);
+    }
+
+    .footer-note {
+      font-size: .8rem;
+      color: #8f949b;
+      padding-bottom: 1.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-sm navbar-dark">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="/">
+        <span class="icon">🛒</span>Supermarket App
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <% if (!user) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/login">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/register">Register</a>
+            </li>
+          <% } else { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/cart">Cart</a>
+            </li>
+            <% if (user.role === 'admin') { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/inventory">Inventory</a>
+              </li>
+            <% } %>
+            <li class="nav-item">
+              <a class="nav-link text-danger" href="/logout">Logout</a>
+            </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="container hero-wrapper">
+    <div class="row g-4 align-items-center">
+
+      <!-- Left: Text -->
+      <div class="col-lg-6">
+        <div class="hero-card mb-4 mb-lg-0">
+
+          <div class="hero-tag">
+            <span>Fresh · Fast · Simple</span>
+          </div>
+
+          <h1 class="hero-title">
+            Welcome to <span class="hero-highlight">Supermarket App</span>
+          </h1>
+
+          <p class="hero-subtitle mb-4">
+            Shop fresh groceries, manage stock and checkout smoothly — all in one modern web app.
+          </p>
+
+          <% if (!user) { %>
+            <div class="hero-cta d-flex gap-3 flex-wrap">
+              <a href="/login" class="btn btn-primary-hero">
+                Start Shopping
+              </a>
+              <a href="/register" class="btn btn-outline-hero">
+                Create an account
+              </a>
+            </div>
+          <% } else if (user.role === 'admin') { %>
+            <div class="hero-cta d-flex gap-3 flex-wrap">
+              <a href="/inventory" class="btn btn-primary-hero">
+                Go to Inventory
+              </a>
+              <a href="/shopping" class="btn btn-outline-hero">
+                View Storefront
+              </a>
+            </div>
+          <% } else { %>
+            <div class="hero-cta d-flex gap-3 flex-wrap">
+              <a href="/shopping" class="btn btn-primary-hero">
+                Continue Shopping
+              </a>
+              <a href="/cart" class="btn btn-outline-hero">
+                View Cart
+              </a>
+            </div>
+          <% } %>
+
+          <div class="row stats-row">
+            <div class="col-6 col-md-4 mt-3">
+              <strong>Real Products</strong>
+              Linked directly to our <span class="hero-highlight">MySQL</span> database.
+            </div>
+            <div class="col-6 col-md-4 mt-3">
+              <strong>Secure Login</strong>
+              Admin & user roles with session-based access.
+            </div>
+            <div class="col-12 col-md-4 mt-3">
+              <strong>Fast Checkout</strong>
+              Build your cart and simulate receipts instantly.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Illustration / “hero image” -->
+      <div class="col-lg-6">
+        <div class="hero-illustration">
+          <div class="cart-circle">
+            🛒
+          </div>
+
+          <h4 class="mb-2">Local Market, Fresh Picks</h4>
+          <p class="mb-3" style="color:#bfc3ca;">
+            Browse seasonal fruits, pantry essentials, and daily staples at your fingertips.
+          </p>
+
+          <div class="produce-row">
+            <span class="produce-pill">🍎 Apples</span>
+            <span class="produce-pill">🍌 Bananas</span>
+            <span class="produce-pill">🥦 Broccoli</span>
+            <span class="produce-pill">🥖 Bread</span>
+          </div>
+
+          <div class="mt-3">
+            <span class="pill">
+              <span class="badge-mini">LIVE</span> Inventory updates
+            </span>
+            <span class="pill">
+              💳 Smooth cart & checkout
+            </span>
+            <span class="pill">
+              👨‍💻 Built with Node, Express & EJS
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Supermarket App MVC · C372 Project
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

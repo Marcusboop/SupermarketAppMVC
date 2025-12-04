@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <title>Supermarket App</title>
+
+  <style>
+    body {
+      background-color: #0f1115;
+      color: #f2f2f2;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar-dark {
+      background-color: #15171c !important;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #e0e0e0 !important;
+    }
+
+    .nav-link:hover, .navbar-brand:hover {
+      color: #4caf50 !important;
+    }
+
+    .hero {
+      margin-top: 1.5rem;
+      padding: 2rem 2.5rem;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, #2b9348 0, #1b4332 40%, #121212 75%);
+      color: #fdfdfd;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    .hero p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      background: rgba(15, 15, 15, 0.6);
+      font-size: .8rem;
+      margin-bottom: .4rem;
+    }
+
+    .hero-tagline {
+      margin-top: .4rem;
+      font-size: .9rem;
+    }
+
+    .hero-cta {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      font-size: .8rem;
+      padding: .35rem .8rem;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-veg {
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 210px;
+      opacity: 0.85;
+      filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6));
+      pointer-events: none;
+    }
+
+    .shop-toolbar {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrapper {
+      flex: 1 1 260px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: .6rem 2.4rem .6rem 2.4rem;
+      border-radius: 999px;
+      border: 1px solid #333;
+      background-color: #15171c;
+      color: #f2f2f2;
+      font-size: .9rem;
+    }
+
+    .search-input::placeholder {
+      color: #777;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .9rem;
+      color: #888;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .9rem;
+      color: #888;
+      cursor: pointer;
+      display: none;
+    }
+
+    .filter-chip {
+      font-size: .8rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      border: 1px solid #333;
+      background-color: #15171c;
+      color: #ccc;
+      cursor: pointer;
+      margin-right: .4rem;
+    }
+
+    .filter-chip.active {
+      background-color: #4caf50;
+      color: #000;
+      border-color: #4caf50;
+    }
+
+    .products-section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #9e9e9e;
+      margin-bottom: .4rem;
+      margin-left: 20px;
+    }
+
+    h2.products-heading {
+      color: #4caf50;
+      font-weight: 600;
+      margin-bottom: 1.6rem;
+      margin-left: 20px;
+    }
+
+    .product-card {
+      background-color: #15171c;
+      border: 1px solid #262626;
+      padding: 18px 16px 20px 16px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.55);
+      height: 100%;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 32px rgba(0,0,0,0.7);
+      border-color: #4caf50;
+    }
+
+    .product-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      background-color: #20232a;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid #333;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+
+    .product-meta {
+      font-size: .85rem;
+      color: #b0b0b0;
+      margin-bottom: .3rem;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #a5d6a7;
+      margin-bottom: .6rem;
+    }
+
+    .qty-input {
+      width: 80px;
+      background-color: #15171c;
+      border: 1px solid #444;
+      color: #f2f2f2;
+      border-radius: 6px;
+      padding: .25rem .4rem;
+      font-size: .85rem;
+      text-align: center;
+      margin: 0 auto .4rem auto;
+    }
+
+    .btn-green {
+      background-color: #4caf50;
+      color: #000;
+      border: none;
+      font-size: .9rem;
+    }
+
+    .btn-green:hover {
+      background-color: #45a049;
+      color: white;
+    }
+
+    .filters-container {
+      margin-left: 20px;
+    }
+
+
+    .cart-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background-color: #15171c;
+      color: #e0ffe7;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: 1px solid #2e7d32;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      font-size: .9rem;
+      display: none;
+      z-index: 9999;
+    }
+
+    .cart-toast strong {
+      color: #81c784;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 1.4rem 1.2rem 1.6rem 1.2rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      .hero-veg {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<%- include('./partials/header', { user: user }) %>
+
+    <!-- HERO -->
+    <section class="hero mt-4">
+      <div class="row align-items-center">
+        <div class="col-md-7">
+          <div class="hero-badge">Fresh · Fast · Digital</div>
+          <h1>Hello, <%= user.username %> 👋</h1>
+          <p class="hero-tagline">
+            Stock up on fresh groceries, snacks and essentials — all in one dark-mode supermarket.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-light btn-sm rounded-pill px-3">
+              Start Shopping
+            </button>
+            <span class="hero-pill">🧺 Live cart updates</span>
+            <span class="hero-pill">🥦 Everyday low prices</span>
+          </div>
+        </div>
+        <div class="col-md-5 d-none d-md-block">
+          <img src="https://cdn-icons-png.flaticon.com/512/3081/3081832.png"
+               alt="Groceries" class="hero-veg">
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <div class="shop-toolbar">
+      <div>
+        <div class="products-section-title">
+          Products
+        </div>
+        <h2 class="products-heading mb-0">In Our Supermarket</h2>
+      </div>
+
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          id="productSearch"
+          type="text"
+          class="search-input"
+          placeholder="Search for apples, milk, bread..."
+        >
+        <span id="searchClear" class="search-clear">✕</span>
+      </div>
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="mb-3 filters-container">
+      <button class="filter-chip active" data-filter="all">All items</button>
+      <button class="filter-chip" data-filter="cheap">Under $2</button>
+      <button class="filter-chip" data-filter="lowstock">Low stock (&lt; 40)</button>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="row g-4" id="productsGrid">
+
+      <% for (var i = 0; i < products.length; i++) { 
+          var p = products[i]; %>
+
+        <div class="col-md-4 col-lg-3 d-flex product-wrapper"
+            data-name="<%= String(p.productName || '').toLowerCase() %>"
+            data-price="<%= Number(p.price || 0) %>"
+            data-stock="<%= Number(p.quantity || 0) %>">
+
+          <div class="product-card w-100">
+
+            <a href="/product/<%= p.id %>">
+              <img 
+                src="/images/<%= p.image %>" 
+                class="product-img"
+                alt="<%= p.productName %>">
+            </a>
+
+            <div class="product-name"><%= p.productName %></div>
+
+            <div class="product-meta">
+              Stock: <%= p.quantity %>
+            </div>
+
+            <div class="product-price">
+              $<%= Number(p.price).toFixed(2) %>
+            </div>
+
+            <input
+              type="number"
+              min="1"
+              max="<%= p.quantity %>"
+              value="1"
+              id="qty-<%= p.id %>"
+              class="qty-input"
+            >
+
+            <button
+              type="button"
+              class="btn btn-green w-100 mt-1 add-cart-btn"
+              data-id="<%= p.id %>">
+              Add to Cart
+            </button>
+
+          </div>
+        </div>
+
+      <% } %>
+
+    </div>  
+
+  </div>  
+
+  <!-- Cart Toast -->
+  <div id="cartToast" class="cart-toast">
+    <span id="cartToastText"></span>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  var searchInput   = document.getElementById('productSearch');
+  var searchClear   = document.getElementById('searchClear');
+  var filterChips   = document.querySelectorAll('.filter-chip');
+  var productCards  = document.querySelectorAll('.product-wrapper');
+
+  function applyFilters() {
+      var term = searchInput.value.toLowerCase();
+
+      // find active filter
+      var activeFilter = "all";
+      filterChips.forEach(function(chip){
+          if (chip.classList.contains("active")) {
+              activeFilter = chip.dataset.filter;
+          }
+      });
+
+      // apply logic
+      productCards.forEach(function(card){
+          var name  = (card.dataset.name || "").toLowerCase();
+          var price = parseFloat(card.dataset.price || "0");
+          var stock = parseInt(card.dataset.stock || "0");
+
+          var show = true;
+
+          if (term && !name.includes(term)) show = false;
+          if (activeFilter === "cheap" && price >= 2) show = false;
+          if (activeFilter === "lowstock" && stock >= 40) show = false;
+
+          card.style.display = show ? "" : "none";
+      });
+
+      searchClear.style.display = term ? "block" : "none";
+  }
+
+  // ============= CART BUTTON EVENT LISTENERS =============
+  document.querySelectorAll(".add-cart-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      addToCart(btn.dataset.id);
+    });
+  });
+
+
+  // Filter Chip Events
+  filterChips.forEach(function(chip){
+      chip.addEventListener("click", function(){
+          filterChips.forEach(c => c.classList.remove("active"));
+          this.classList.add("active");
+          applyFilters();
+      });
+  });
+
+  // Add-to-cart button events
+  document.querySelectorAll(".add-cart-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+          addToCart(btn.dataset.id);
+      });
+  });
+
+  // Initial run
+  applyFilters();
+});
+
+
+// ============= ADD TO CART (AJAX) =============
+function showToast(message) {
+  var toast = document.getElementById('cartToast');
+  var text  = document.getElementById('cartToastText');
+  text.innerHTML = message;
+  toast.style.display = 'block';
+  setTimeout(function () {
+    toast.style.display = 'none';
+  }, 2500);
+}
+
+function addToCart(productId) {
+  var qtyInput = document.getElementById('qty-' + productId);
+  var qty = parseInt(qtyInput.value, 10) || 1;
+
+  fetch('/cart/add/' + productId, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'quantity=' + encodeURIComponent(qty)
+  })
+  .then(res => res.text())
+  .then(() => showToast('<strong>Added to cart</strong> – quantity ' + qty + '.'))
+  .catch(() => showToast('Something went wrong adding to cart.'));
+}
+</script>
+
+
+</body>
+</html>

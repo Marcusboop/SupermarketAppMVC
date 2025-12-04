@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+  <div class="card p-4" style="background:#15171c; border:1px solid #333; color:white;">
+
+    <h2 style="color:#4caf50;">Thank You for Your Order! 🎉</h2>
+    <p>Your order has been successfully placed.</p>
+
+    <hr class="border-secondary">
+
+    <h4>Customer Information</h4>
+    <p><strong>Name:</strong> <%= name %></p>
+    <p><strong>Address:</strong> <%= address %></p>
+    <p><strong>Payment:</strong> <%= payment %></p>
+    <p>
+      <strong>Time:</strong>
+      <%= time ? time.toLocaleString() : '' %>
+    </p>
+
+    <hr class="border-secondary">
+
+    <h4>Order Receipt</h4>
+
+    <table class="table table-dark table-bordered">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% let total = 0; %>
+        <% cart.forEach(item => {
+             let line = item.price * item.quantity;
+             total += line;
+        %>
+          <tr>
+            <td><%= item.productName %></td>
+            <td><%= item.quantity %></td>
+            <td>$<%= item.price.toFixed(2) %></td>
+            <td>$<%= line.toFixed(2) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h4>Total:
+      <span style="color:#4caf50;">$<%= total.toFixed(2) %></span>
+    </h4>
+
+    <a href="/shopping" class="btn btn-success mt-3">Continue Shopping</a>
+    <a href="/orders/history" class="btn btn-secondary mt-3 ms-2">View Order History</a>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>
